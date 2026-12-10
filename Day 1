@@ -1,1 +1,60 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Creative Profile</title>
+</head>
+<body>
+
+    <h1>Welcome to My Creative Profile</h1>
+    <p>Hello! Welcome to my personal website.</p>
+
+    <hr>
+
+    <h2>About Me</h2>
+    <p>My name is Vinotha.</p>
+    <p>I am a Computer Science student.</p>
+    <p>I love learning new technologies and creating websites.</p>
+
+    <hr>
+
+    <h2>My Education</h2>
+    <ul>
+        <li>Computer Science Student</li>
+        <li>Learning Web Development</li>
+        <li>Interested in Programming</li>
+    </ul>
+
+    <hr>
+
+    <h2>My Hobbies</h2>
+    <ol>
+        <li>Listening to Music</li>
+        <li>Learning Coding</li>
+        <li>Designing Websites</li>
+        <li>Reading Books</li>
+    </ol>
+
+    <hr>
+
+    <h2>My Skills</h2>
+    <ul>
+        <li>HTML</li>
+        <li>Java</li>
+        <li>Basic Programming</li>
+    </ul>
+
+    <hr>
+
+    <h2>Contact Me</h2>
+    <p>Email: myemail@example.com</p>
+
+    <footer>
+        <hr>
+        <p>Created by Vinotha | 2026</p>
+        <p>Thank you for visiting my website!</p>
+    </footer>
+
+</body>
+</html>
+
