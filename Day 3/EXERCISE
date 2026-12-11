@@ -1,1 +1,554 @@
+None selected 
 
+Skip to content
+Using Ramco Institute of Technology Mail with screen readers
+
+3 of 383
+(no subject)
+Inbox
+
+VINOTHA V <953625244062@ritrjpm.ac.in>
+9:07 AM (39 minutes ago)
+to me
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Library Management System</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #b2fefa, #c9e7ff, #d4fcf0);
+    margin: 0;
+    padding: 25px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #0002;
+    border-top: 7px solid #11998e;
+}
+
+/* HEADING */
+
+h1 {
+    text-align: center;
+    color: white;
+    background: linear-gradient(90deg, #11998e, #2575c4);
+    padding: 22px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #087f8c;
+    border-left: 5px solid #11998e;
+    padding-left: 12px;
+    margin-top: 25px;
+}
+
+/* INPUT FIELDS */
+
+input {
+    width: 95%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 2px solid #b5dfdc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: #2575c4;
+    box-shadow: 0 0 6px #2575c455;
+}
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(90deg, #11998e, #2575c4);
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #087f5b, #164e9c);
+    transform: scale(1.04);
+}
+
+/* BOOK CARD */
+
+.book-card {
+    background: linear-gradient(120deg, #e0fff4, #e1f0ff);
+    padding: 18px;
+    margin-top: 15px;
+    border-left: 6px solid #11998e;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+.book-card h3 {
+    color: #087f8c;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    background: linear-gradient(90deg, #ff5f6d, #dc3545);
+}
+
+.delete-btn:hover {
+    background: #b52a37;
+}
+
+/* MESSAGE */
+
+#message {
+    color: #07834d;
+    font-weight: bold;
+    padding: 8px;
+}
+
+/* TOTAL */
+
+#total {
+    background: #d9f5ee;
+    color: #087f8c;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+hr {
+    border: 1px solid #c5e7e5;
+    margin: 25px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Library Management System</h1>
+
+<h2>Add Book Details</h2>
+
+<form id="bookForm">
+
+<input type="text"
+id="bookName"
+placeholder="Enter Book Name"
+required>
+
+<input type="text"
+id="author"
+placeholder="Enter Author Name"
+required>
+
+<input type="text"
+id="bookId"
+placeholder="Enter Book ID"
+required>
+
+<input type="number"
+id="price"
+placeholder="Enter Book Price"
+min="1"
+step="0.01"
+required>
+
+<button type="submit">Add Book</button>
+
+</form>
+
+<p id="message"></p>
+
+<hr>
+
+<h2>Search Book</h2>
+
+<input type="text"
+id="search"
+placeholder="Search by Book Name">
+
+<h2>Book Records</h2>
+
+<div id="bookList"></div>
+
+<p id="total"></p>
+
+</div>
+
+<script>
+
+// ========================================
+// 1. ES6+ FEATURES
+// ========================================
+
+const library = "ABC College Library";
+
+let books = [];
+
+// LOAD DATA FROM LOCAL STORAGE
+
+try {
+    books = JSON.parse(
+        localStorage.getItem("books")
+    ) || [];
+
+    if (!Array.isArray(books)) {
+        books = [];
+    }
+
+} catch(error) {
+    books = [];
+}
+
+console.log("Library Name:", library);
+
+
+// ========================================
+// 2. OOP - CLASS AND OBJECT
+// ========================================
+
+class Book {
+
+    constructor(bookName, author, bookId, price) {
+
+        this.id = Date.now() + Math.random();
+
+        this.bookName = bookName;
+
+        this.author = author;
+
+        this.bookId = bookId;
+
+        this.price = Number(price);
+
+    }
+
+    // METHOD TO GET BOOK DETAILS
+
+    getDetails() {
+
+        return this.bookName + " by " + this.author;
+
+    }
+
+}
+
+
+// ========================================
+// 3. DOM MANIPULATION
+// ========================================
+
+const form =
+document.getElementById("bookForm");
+
+const bookList =
+document.getElementById("bookList");
+
+const message =
+document.getElementById("message");
+
+const search =
+document.getElementById("search");
+
+const total =
+document.getElementById("total");
+
+
+// ========================================
+// 4. LOCAL STORAGE
+// ========================================
+
+const saveData = () => {
+
+    localStorage.setItem(
+        "books",
+        JSON.stringify(books)
+    );
+
+};
+
+
+// ========================================
+// 5. DISPLAY BOOK RECORDS
+// ========================================
+
+const displayBooks = (data = books) => {
+
+    bookList.innerHTML = "";
+
+    if(data.length === 0) {
+
+        bookList.textContent =
+        "No Book Records Found.";
+
+    }
+
+    data.forEach(book => {
+
+        // CREATE BOOK CARD
+
+        const card = document.createElement("div");
+
+        card.className = "book-card";
+
+        // BOOK NAME
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = book.bookName;
+
+        // AUTHOR NAME
+
+        const author = document.createElement("p");
+
+        author.textContent =
+        "Author: " + book.author;
+
+        // BOOK ID
+
+        const bookId = document.createElement("p");
+
+        bookId.textContent =
+        "Book ID: " + book.bookId;
+
+        // BOOK PRICE
+
+        const price = document.createElement("p");
+
+        price.textContent =
+        "Price: Rs. " + book.price;
+
+        // CREATE OBJECT TO USE CLASS METHOD
+
+        const bookObject = Object.assign(
+            Object.create(Book.prototype),
+            book
+        );
+
+        const details = document.createElement("p");
+
+        details.textContent =
+        "Details: " + bookObject.getDetails();
+
+        // DELETE BUTTON
+
+        const deleteButton =
+        document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete-btn";
+
+        deleteButton.dataset.id = book.id;
+
+        // ADD ELEMENTS TO CARD
+
+        card.append(
+            heading,
+            author,
+            bookId,
+            price,
+            details,
+            deleteButton
+        );
+
+        bookList.appendChild(card);
+
+    });
+
+    // TOTAL BOOK COUNT
+
+    total.textContent =
+    "Total Books: " + books.length;
+
+};
+
+
+// ========================================
+// 6. ADD BOOK - EVENT HANDLING
+// ========================================
+
+form.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    // GET INPUT VALUES
+
+    const bookName =
+    document.getElementById("bookName").value.trim();
+
+    const author =
+    document.getElementById("author").value.trim();
+
+    const bookId =
+    document.getElementById("bookId").value.trim();
+
+    const price =
+    Number(document.getElementById("price").value);
+
+    // VALIDATION
+
+    if(!bookName || !author || !bookId) {
+
+        message.textContent =
+        "Please fill all details.";
+
+        return;
+
+    }
+
+    if(!Number.isFinite(price) || price <= 0) {
+
+        message.textContent =
+        "Enter a valid book price.";
+
+        return;
+
+    }
+
+    // CHECK DUPLICATE BOOK ID
+
+    const exists = books.some(
+        book => book.bookId.toLowerCase() === bookId.toLowerCase()
+    );
+
+    if(exists) {
+
+        message.textContent =
+        "Book ID Already Exists!";
+
+        return;
+
+    }
+
+    // CREATE NEW BOOK OBJECT
+
+    const newBook = new Book(
+        bookName,
+        author,
+        bookId,
+        price
+    );
+
+    // SPREAD OPERATOR
+
+    books = [...books, newBook];
+
+    // SAVE DATA
+
+    saveData();
+
+    // DISPLAY BOOKS
+
+    displayBooks();
+
+    // SUCCESS MESSAGE
+
+    message.textContent =
+    "Book Added Successfully!";
+
+    // CLEAR FORM
+
+    form.reset();
+
+});
+
+
+// ========================================
+// 7. DELETE BOOK
+// ========================================
+
+bookList.addEventListener("click", (event) => {
+
+    if(event.target.classList.contains("delete-btn")) {
+
+        // GET BOOK ID
+
+        const id = Number(event.target.dataset.id);
+
+        // FILTER SELECTED BOOK
+
+        books = books.filter(
+            book => book.id !== id
+        );
+
+        // SAVE UPDATED DATA
+
+        saveData();
+
+        // DISPLAY UPDATED RECORDS
+
+        displayBooks();
+
+        message.textContent =
+        "Book Deleted Successfully!";
+
+    }
+
+});
+
+
+// ========================================
+// 8. SEARCH BOOK
+// ========================================
+
+search.addEventListener("input", () => {
+
+    const searchValue =
+    search.value.toLowerCase().trim();
+
+    // FILTER BOOKS
+
+    const filteredBooks = books.filter(
+        book =>
+        book.bookName.toLowerCase()
+        .includes(searchValue)
+    );
+
+    // DISPLAY SEARCH RESULTS
+
+    displayBooks(filteredBooks);
+
+});
+
+
+// ========================================
+// 9. INITIAL DISPLAY
+// ========================================
+
+displayBooks();
+
+console.log("Library Management System Started!");
+
+</script>
+
+</body>
+</html>
+
+You may be offline or with limited connectivity. Try downloading instead. 
